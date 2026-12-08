@@ -1,0 +1,10 @@
+.venv/
+.env
+web/.env.local
+corpus/pdfs/
+__pycache__/
+node_modules/
+.next/
+.impeccable/
+web/.impeccable/
+*.log

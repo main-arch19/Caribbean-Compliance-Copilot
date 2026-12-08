@@ -1,0 +1,5 @@
+doc_id,title,issuer,source_url,local_path,published_date,doc_type
+dpa-2020,"The Data Protection Act, 2020",Parliament of Jamaica,"https://japarliament.gov.jm/attachments/article/339/The Data Protection Act, 2020.pdf",corpus/pdfs/dpa-2020.pdf,2020-07-10,act
+boj-aml-gn-2026,"Guidance Notes on the Prevention of Money Laundering and Countering the Financing of Terrorism, Proliferation and Managing Related Risks",Bank of Jamaica,https://boj.org.jm/wp-content/uploads/2026/06/Guidance-Notes-on-The-Prevention-of-Money-Laundering-and-Countering-The-Financing-of-Terrorism-Proliferation-and-Managing-Related-Risks-2026-265-175-AML.pdf,corpus/pdfs/boj-aml-gn-2026.pdf,2026-06-01,guidance
+fsc-aml-guidelines,Gazetted AML/CFT/CPF Guidelines,Financial Services Commission,https://www.fscjamaica.org/wp-content/uploads/2023/05/Gazetted-AML-Guidelines-updated.pdf,corpus/pdfs/fsc-aml-guidelines.pdf,2023-02-28,guidance
+taj-guide,Tax Administration Jamaica Guide,Tax Administration Jamaica,https://bjdc.mfaft.gov.jm/pdf/TAJ.pdf,corpus/pdfs/taj-guide.pdf,,guide

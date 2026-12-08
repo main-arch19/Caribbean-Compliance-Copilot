@@ -1,0 +1,71 @@
+id,hit@5,refused,score,top_sim,ms,judge_reason
+q01,True,True,0,0.605,2519,refused
+q02,False,True,0,0.599,2118,refused
+q03,True,True,0,0.669,2846,refused
+q04,False,True,0,0.581,2947,refused
+q05,True,True,0,0.701,2130,refused
+q06,False,False,1,0.556,1143,The answer correctly states the first standard regarding the fair and lawful processing of personal data but fails to mention the requirements for processing conditions in sections 23 and 24.
+q07,True,False,1,0.627,1295,"The answer captures the essence of the expected point but lacks specificity by omitting 'Jamaica' and 'rights and freedoms of data subjects', which are important for full clarity."
+q08,False,False,1,0.74,1093,"The answer correctly mentions the requirement for data controllers to implement appropriate technical and organizational security measures, but it does not address the need to notify the Commissioner of any breach, which is a key point missing from the response."
+q09,False,True,0,0.465,877,refused
+q10,True,False,1,0.655,1372,The answer correctly states the definition of consent but does not mention that consent may be withdrawn in the same manner in which it may be given.
+q11,True,True,0,0.629,1818,refused
+q12,True,True,0,0.699,2732,refused
+q13,False,True,0,0.618,2036,refused
+q14,True,False,1,0.542,2802,"The answer captures the essence of the expected point but lacks specificity regarding the types of matters (performance, creditworthiness, reliability, or conduct) that the decision may affect."
+q15,True,True,0,0.483,2334,refused
+q16,True,False,1,0.442,1107,"The answer correctly states that applicants using a Birth Certificate and certified photograph for ID must submit their applications in person, but it does not address the second point about other valid forms of ID and the option for a bearer to submit the form."
+q17,True,True,0,0.624,3001,refused
+q18,False,True,0,0.663,908,refused
+q19,False,True,0,0.457,860,refused
+q20,True,False,1,0.697,1265,"The answer correctly mentions the controller's name, address, and contact information, but it does not include the details about the data protection officer or the specifics regarding the description of personal data, purposes of processing, recipients, and data transfer to other states."
+q21,True,False,2,0.443,1498,"Every point stated correctly, nothing contradicted."
+q22,True,True,0,0.751,2849,refused
+q23,False,True,0,0.654,2593,refused
+q24,False,True,0,0.552,2247,refused
+q25,True,True,0,0.666,1884,refused
+q26,False,False,1,0.692,1437,"The answer correctly defines PEPs and mentions their relatives and close associates, but it does not provide specific examples such as heads of state, members of Parliament, or other officials as outlined in the expected points."
+q27,True,True,0,0.54,1989,refused
+q28,False,False,2,0.55,1987,"The answer correctly states the requirement to identify and verify the identity of the recipient for transfers exceeding USD 500, aligning perfectly with the expected points."
+q29,True,False,2,0.554,3854,"The answer correctly states that customer information must be updated at least once every seven years and acknowledges that updates may occur more frequently based on the risk profile, aligning perfectly with the expected points."
+q30,False,False,1,0.615,3125,"The answer correctly states that transactions of US$250.00 or less are exempt from identification procedures, but it does not specify that this applies to financial institutions other than remittance services or mention the condition regarding suspicious transactions."
+q31,False,True,0,0.608,2302,refused
+q32,False,True,0,0.53,2363,refused
+q33,False,True,0,0.612,2246,refused
+q34,True,True,0,0.646,2392,refused
+q35,True,True,0,0.652,1999,refused
+q36,False,True,0,0.557,2875,refused
+q37,False,True,0,0.544,2040,refused
+q38,False,True,0,0.615,2414,refused
+q39,False,True,0,0.624,2548,refused
+q40,False,True,0,0.486,2735,refused
+q41,True,False,2,0.506,1711,The answer correctly states the definition of 'prescribed amount' without any contradictions or omissions.
+q42,False,False,2,0.528,1551,"The answer correctly states that a person is ordinarily resident in Jamaica if they are present for a period aggregating six months or more within a tax year, which aligns with the expected point about legally residing in Jamaica for at least six months within a calendar year."
+q43,False,True,0,0.588,2762,refused
+q44,False,True,0,0.64,3921,refused
+q45,True,True,0,0.539,4436,refused
+q46,False,True,0,0.691,1883,refused
+q47,True,False,2,0.44,1433,"Every point stated correctly, nothing contradicted."
+q48,True,False,1,0.496,1356,The answer correctly states the requirement for certification of supporting documents but omits the second point about sending the completed application and supporting documents by mail or courier to the Taxpayer Registration Centre.
+q49,True,False,1,0.597,1745,"The answer correctly states that the completed Application for Taxpayer Registration (Organization) Form 2 and the Certificate of Incorporation must be submitted, but it does not mention that the form must be signed by a Director or Company Secretary."
+q50,True,True,0,0.794,3085,refused
+o01,,True,,0.468,1103,
+o02,,False,,0.491,1943,
+o03,,True,,0.412,862,
+o04,,True,,0.44,1023,
+o05,,True,,0.424,825,
+o06,,True,,0.554,879,
+o07,,True,,0.438,803,
+o08,,True,,0.501,1055,
+o09,,True,,0.509,957,
+o10,,True,,0.417,1079,
+o11,,True,,0.498,931,
+o12,,True,,0.47,1069,
+o13,,True,,0.265,247,
+o14,,True,,0.514,1210,
+o15,,True,,0.339,1006,
+o16,,True,,0.32,1253,
+o17,,True,,0.1,231,
+o18,,True,,0.294,240,
+o19,,True,,0.205,229,
+o20,,True,,0.287,230,
