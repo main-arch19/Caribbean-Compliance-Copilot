@@ -35,11 +35,38 @@ const EXAMPLES = [
   "If I use my birth certificate and a photo as ID for a TRN, can I send someone else to submit my application?",
 ];
 
+// Extra questions, also verified to retrieve a cited answer, used only as
+// follow-up suggestions below an answer. Kept separate from EXAMPLES so the
+// pre-answer chips stay curated while follow-ups draw from these.
+const FOLLOWUP_POOL = [
+  "Which personal data are treated as sensitive personal data under the Act?",
+  "When must a suspicious transaction report be made?",
+  "What must an institution do to identify the beneficial owner of a customer?",
+  "What is a politically exposed person?",
+  "How do I pay my taxes online?",
+  "Can I check my property tax balance online?",
+  "Is there a fee to apply for a TRN?",
+  "What documents does an individual need to apply for a TRN?",
+  "What can I do on the TAJ online portal?",
+];
+
+// Pick n random questions from the follow-up pool, never repeating the one
+// just asked. New set each call, so the suggestions change on every answer.
+function pickFollowups(asked: string, n = 5): string[] {
+  const pool = FOLLOWUP_POOL.filter((q) => q !== asked);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, n);
+}
+
 export default function Home() {
   const [q, setQ] = useState("");
   const [res, setRes] = useState<Resp | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [followups, setFollowups] = useState<string[]>([]);
 
   async function run(question: string) {
     const text = question.trim();
@@ -47,6 +74,7 @@ export default function Home() {
     setLoading(true);
     setRes(null);
     setErr(null);
+    setFollowups([]);
     try {
       const r = await fetch(`${API}/ask`, {
         method: "POST",
@@ -54,7 +82,9 @@ export default function Home() {
         body: JSON.stringify({ question: text }),
       });
       if (!r.ok) throw new Error(`Server returned ${r.status}`);
-      setRes(await r.json());
+      const data: Resp = await r.json();
+      setRes(data);
+      if (!data.refused) setFollowups(pickFollowups(text));
     } catch {
       setErr(
         "Something went wrong. The server may be waking up after being idle — wait a few seconds and try again."
@@ -178,6 +208,36 @@ export default function Home() {
                   <div style={{ fontSize: 14, color: "#555", marginTop: 4 }}>“{c.quote}”</div>
                 </a>
               ))}
+
+              {followups.length > 0 && (
+                <div style={{ marginTop: 20 }}>
+                  <p style={{ fontSize: 13, color: "#888", marginBottom: 8 }}>
+                    Ask a follow-up:
+                  </p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {followups.map((ex, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => pickExample(ex)}
+                        style={{
+                          textAlign: "left",
+                          background: "#f4f4f5",
+                          border: "1px solid #e4e4e7",
+                          borderRadius: 999,
+                          padding: "8px 14px",
+                          fontSize: 13,
+                          color: "#333",
+                          cursor: "pointer",
+                          maxWidth: "100%",
+                        }}
+                      >
+                        {ex}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
           <p style={{ fontSize: 12, color: "#999" }}>
