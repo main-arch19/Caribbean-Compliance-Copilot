@@ -60,7 +60,11 @@ else:
 
 # Serve local PDF copies so citation links open in-browser at the cited page;
 # remote gov PDFs often force a download, which ignores the #page= fragment.
-app.mount("/pdfs", StaticFiles(directory="corpus/pdfs"), name="pdfs")
+# Only mounted when the directory is present (local dev). In a cloud deploy the
+# PDFs aren't shipped, so skip the mount and let the front end use the official
+# source_url instead — mounting a missing dir would crash StaticFiles at startup.
+if os.path.isdir("corpus/pdfs"):
+    app.mount("/pdfs", StaticFiles(directory="corpus/pdfs"), name="pdfs")
 
 
 @app.get("/search")

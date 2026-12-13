@@ -74,7 +74,7 @@ export default function Home() {
               {res.citations.map((c, i) => (
                 <a
                   key={i}
-                  href={`${API}${c.local_url}`}
+                  href={c.url}
                   target="_blank"
                   rel="noreferrer"
                   style={{
