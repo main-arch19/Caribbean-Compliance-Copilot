@@ -23,16 +23,16 @@ const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 // Example questions, one or more per source document, all known to retrieve a
 // cited answer. Clicking one fills the box and submits it.
 const EXAMPLES = [
-  "How long does a data controller have to respond to a data subject's written request for access to their personal data?",
-  "Within how many hours must a data controller report a security breach to the Commissioner?",
-  "Which data controllers are required to appoint a data protection officer?",
+  "What counts as valid consent to processing under the Data Protection Act?",
   "What does the eighth data protection standard say about sending personal data overseas?",
-  "What is the cash threshold that triggers a report when money is taken into or out of Jamaica?",
-  "If a customer is a politically exposed person, who in the institution has to approve the relationship?",
+  "What registration particulars must a data controller provide to the Commissioner?",
+  "How long does a data controller have to respond to a data subject's written request for access to their personal data?",
   "How often must a financial institution update customer information for an ongoing business relationship?",
-  "What is the 'prescribed amount' for an FSC-regulated entity?",
   "How much does it cost to get a TRN and how long does it take?",
-  "What must an overseas company that operates in Jamaica submit to get a TRN?",
+  "What do I need to query or pay my property tax online, and is there a charge?",
+  "If I'm applying for a TRN from overseas, how must my supporting documents be certified?",
+  "What must a company already registered submit when applying for a TRN?",
+  "If I use my birth certificate and a photo as ID for a TRN, can I send someone else to submit my application?",
 ];
 
 export default function Home() {
