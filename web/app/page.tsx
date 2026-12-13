@@ -39,19 +39,29 @@ export default function Home() {
   const [q, setQ] = useState("");
   const [res, setRes] = useState<Resp | null>(null);
   const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
 
   async function run(question: string) {
     const text = question.trim();
     if (!text || loading) return;
     setLoading(true);
     setRes(null);
-    const r = await fetch(`${API}/ask`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: text }),
-    });
-    setRes(await r.json());
-    setLoading(false);
+    setErr(null);
+    try {
+      const r = await fetch(`${API}/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: text }),
+      });
+      if (!r.ok) throw new Error(`Server returned ${r.status}`);
+      setRes(await r.json());
+    } catch {
+      setErr(
+        "Something went wrong. The server may be waking up after being idle — wait a few seconds and try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function ask(e: React.FormEvent) {
@@ -87,6 +97,21 @@ export default function Home() {
           Searching the documents… the first question can take a moment while the
           server wakes up.
         </p>
+      )}
+
+      {err && (
+        <div
+          style={{
+            background: "#fde8e8",
+            color: "#9b1c1c",
+            padding: 12,
+            borderRadius: 8,
+            marginTop: 12,
+            fontSize: 14,
+          }}
+        >
+          {err}
+        </div>
       )}
 
       {!res && !loading && (
