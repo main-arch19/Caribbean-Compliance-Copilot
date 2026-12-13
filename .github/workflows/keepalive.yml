@@ -1,0 +1,21 @@
+name: keep-alive
+
+# Pings the Render api's /health every ~10 minutes so the free-tier service
+# doesn't sleep. A warm service answers questions in ~2s instead of taking
+# 30-60s to cold-start. /health does no DB or OpenAI work, so this is free.
+#
+# GitHub cron is best-effort (it can lag a few minutes under load) and GitHub
+# disables scheduled workflows after 60 days with no repo activity — fine for a
+# portfolio. If the Render URL changes, update it below.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ping /health
+        run: curl -fsS --max-time 60 https://caribbean-compliance-copilot.onrender.com/health

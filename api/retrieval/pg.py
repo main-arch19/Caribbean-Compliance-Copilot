@@ -22,13 +22,32 @@ WORD_RE = re.compile(r"\w{3,}")
 
 class PgRetriever:
     def __init__(self, debug: bool = False):
-        self.conn = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
-        register_vector(self.conn)
+        self._connect()
         # Embedding client + model come from the provider factory (api/clients).
         self.client = get_embed_client()
         self.embed_model = EMBED
         self.debug = debug
         self.last_debug: dict | None = None
+
+    def _connect(self):
+        self.conn = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
+        register_vector(self.conn)
+
+    def _execute(self, sql: str, params: tuple):
+        """Run a query, reconnecting once if the held connection has died.
+
+        The process keeps a single long-lived connection, but Neon autosuspends
+        and the host sleeps on idle, which silently kills the socket. On the
+        next query that surfaces as OperationalError (or the connection is
+        already marked closed); we rebuild the connection and retry once.
+        """
+        if self.conn.closed:
+            self._connect()
+        try:
+            return self.conn.execute(sql, params).fetchall()
+        except psycopg.OperationalError:
+            self._connect()
+            return self.conn.execute(sql, params).fetchall()
 
     def _embed(self, query: str) -> np.ndarray:
         resp = self.client.embeddings.create(model=self.embed_model, input=[query])
@@ -39,20 +58,20 @@ class PgRetriever:
         if not words:
             return []
         tsq = " | ".join(words)
-        rows = self.conn.execute(
+        rows = self._execute(
             """SELECT id FROM chunks
                WHERE tsv @@ to_tsquery('english', %s)
                ORDER BY ts_rank_cd(tsv, to_tsquery('english', %s)) DESC
                LIMIT %s""",
             (tsq, tsq, ARM_LIMIT),
-        ).fetchall()
+        )
         return [r[0] for r in rows]
 
     def _vector_ids(self, qvec: np.ndarray) -> list[int]:
-        rows = self.conn.execute(
+        rows = self._execute(
             "SELECT id FROM chunks ORDER BY embedding <=> %s LIMIT %s",
             (qvec, ARM_LIMIT),
-        ).fetchall()
+        )
         return [r[0] for r in rows]
 
     def search(self, query: str, k: int = 5) -> list[Chunk]:
@@ -73,12 +92,12 @@ class PgRetriever:
             return []
 
         # Fetch rows + cosine similarity in one query, then restore RRF order.
-        rows = self.conn.execute(
+        rows = self._execute(
             """SELECT id, doc_id, title, source_url, page, section, content,
                       1 - (embedding <=> %s) AS similarity
                FROM chunks WHERE id = ANY(%s)""",
             (qvec, top_ids),
-        ).fetchall()
+        )
         by_id = {r[0]: r for r in rows}
 
         out = []

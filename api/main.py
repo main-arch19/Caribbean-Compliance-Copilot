@@ -67,6 +67,13 @@ if os.path.isdir("corpus/pdfs"):
     app.mount("/pdfs", StaticFiles(directory="corpus/pdfs"), name="pdfs")
 
 
+@app.get("/health")
+def health():
+    # Cheap liveness check for the keep-alive ping: no DB, no OpenAI call, so
+    # pinging it to keep the host awake costs nothing.
+    return {"ok": True}
+
+
 @app.get("/search")
 def search(q: str, k: int = 5):
     chunks = retriever.search(q, k)

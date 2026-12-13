@@ -82,6 +82,13 @@ export default function Home() {
         </button>
       </form>
 
+      {loading && (
+        <p style={{ fontSize: 13, color: "#888", marginTop: 10 }}>
+          Searching the documents… the first question can take a moment while the
+          server wakes up.
+        </p>
+      )}
+
       {!res && !loading && (
         <section style={{ marginTop: 20 }}>
           <p style={{ fontSize: 13, color: "#888", marginBottom: 8 }}>
