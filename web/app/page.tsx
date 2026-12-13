@@ -20,23 +20,48 @@ type Resp = {
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+// Example questions, one or more per source document, all known to retrieve a
+// cited answer. Clicking one fills the box and submits it.
+const EXAMPLES = [
+  "How long does a data controller have to respond to a data subject's written request for access to their personal data?",
+  "Within how many hours must a data controller report a security breach to the Commissioner?",
+  "Which data controllers are required to appoint a data protection officer?",
+  "What does the eighth data protection standard say about sending personal data overseas?",
+  "What is the cash threshold that triggers a report when money is taken into or out of Jamaica?",
+  "If a customer is a politically exposed person, who in the institution has to approve the relationship?",
+  "How often must a financial institution update customer information for an ongoing business relationship?",
+  "What is the 'prescribed amount' for an FSC-regulated entity?",
+  "How much does it cost to get a TRN and how long does it take?",
+  "What must an overseas company that operates in Jamaica submit to get a TRN?",
+];
+
 export default function Home() {
   const [q, setQ] = useState("");
   const [res, setRes] = useState<Resp | null>(null);
   const [loading, setLoading] = useState(false);
 
-  async function ask(e: React.FormEvent) {
-    e.preventDefault();
-    if (!q.trim()) return;
+  async function run(question: string) {
+    const text = question.trim();
+    if (!text || loading) return;
     setLoading(true);
     setRes(null);
     const r = await fetch(`${API}/ask`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q }),
+      body: JSON.stringify({ question: text }),
     });
     setRes(await r.json());
     setLoading(false);
+  }
+
+  async function ask(e: React.FormEvent) {
+    e.preventDefault();
+    run(q);
+  }
+
+  function pickExample(question: string) {
+    setQ(question);
+    run(question);
   }
 
   return (
@@ -56,6 +81,36 @@ export default function Home() {
           {loading ? "Searching..." : "Ask"}
         </button>
       </form>
+
+      {!res && !loading && (
+        <section style={{ marginTop: 20 }}>
+          <p style={{ fontSize: 13, color: "#888", marginBottom: 8 }}>
+            Try one of these:
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {EXAMPLES.map((ex, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => pickExample(ex)}
+                style={{
+                  textAlign: "left",
+                  background: "#f4f4f5",
+                  border: "1px solid #e4e4e7",
+                  borderRadius: 999,
+                  padding: "8px 14px",
+                  fontSize: 13,
+                  color: "#333",
+                  cursor: "pointer",
+                  maxWidth: "100%",
+                }}
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
       {res && (
         <section style={{ marginTop: 24 }}>
